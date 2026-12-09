@@ -29,6 +29,7 @@ const NEXVORA: Project = {
   description: "A suite of 12 privacy-first, client-side AI and media tools running 100% in the browser.",
   stack: ["Next.js", "WebAssembly", "Vercel"],
   liveUrl: "https://nexvora-workbench.vercel.app",
+  githubUrl: "https://github.com/FaizanUlHaqofficial/Nexvora-Tools.git",
   featured: true,
   previews: [
     {
@@ -83,6 +84,7 @@ const PORTFOLIO: Project = {
   description: "A responsive portfolio with case studies, theme switching, and a contact form.",
   stack: ["Next.js", "Tailwind CSS", "Framer Motion"],
   liveUrl: "/",
+  githubUrl: "https://github.com/FaizanUlHaqofficial/Personal-Portfolio.git",
 };
 
 function ProjectPreview({ project }: { project: Project }) {
