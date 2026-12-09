@@ -1,0 +1,43 @@
+.card:global(.project-card.bento-card) {
+  border-radius: 16px;
+  background: var(--bg-card);
+  box-shadow: 0 12px 24px -16px var(--panel-shadow);
+}
+
+.card :global(.project-preview-image) {
+  object-position: center top;
+}
+
+.card .stack {
+  margin: 0.8rem 0;
+}
+
+.card .description {
+  max-width: 44ch;
+  margin-top: 0;
+}
+
+.description[data-expanded="false"] {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.descriptionToggle {
+  align-self: flex-start;
+  min-height: 2rem;
+  border-radius: 0.25rem;
+  color: var(--accent-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:global(.project-card.bento-card):hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 1.25rem var(--hero-halo), 0 20px 36px -18px var(--panel-shadow);
+  }
+}
