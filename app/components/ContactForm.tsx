@@ -4,6 +4,7 @@ import { Check, Copy, LoaderCircle, Mail, MessageCircle, Send } from "lucide-rea
 import { useRef, useState, type SubmitEvent } from "react";
 import { MagneticButton } from "./PortfolioMotion";
 
+export const CONTACT_EMAIL = "faiziinfo.05@gmail.com";
 const GMAIL_LINK_URL = "mailto:code005dev@gmail.com";
 const WHATSAPP_URL = "https://wa.me/923085558270";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
@@ -16,14 +17,15 @@ type SubmissionStatus =
   | { state: "success" | "error"; message: string };
 
 export function ContactLinks({ allowCopy = false }: { allowCopy?: boolean }) {
-  const [status, setStatus] = useState("");
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const copied = copyStatus === "copied";
 
   async function copyEmail() {
     try {
-      await navigator.clipboard.writeText(GMAIL_LINK_URL.slice("mailto:".length));
-      setStatus("Email address copied.");
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopyStatus("copied");
     } catch {
-      setStatus("Couldn’t copy the address. Use the email link to open it.");
+      setCopyStatus("failed");
     }
   }
 
@@ -44,12 +46,23 @@ export function ContactLinks({ allowCopy = false }: { allowCopy?: boolean }) {
           <MessageCircle aria-hidden="true" size={18} />
         </a>
         {allowCopy && (
-          <MagneticButton onClick={copyEmail} type="button" aria-label="Copy email address" title="Copy email address" className="icon-button">
-            {status === "Email address copied." ? <Check aria-hidden="true" size={16} /> : <Copy aria-hidden="true" size={16} />}
+          <MagneticButton
+            onClick={copyEmail}
+            type="button"
+            aria-label="Copy email address"
+            title={copied ? "Copied!" : "Copy email address"}
+            className={`icon-button ${copied ? "border-[var(--border-accent)] bg-[var(--accent-soft)]" : ""}`}
+          >
+            {copied ? <Check aria-hidden="true" size={16} /> : <Copy aria-hidden="true" size={16} />}
           </MagneticButton>
         )}
       </div>
-      {allowCopy && <p role="status" className="min-h-5 text-xs text-[var(--text-secondary)]">{status}</p>}
+      {allowCopy && (
+        <p role="status" className="min-h-5 text-xs text-[var(--text-secondary)]">
+          {copied && <span className="font-semibold text-[var(--accent-primary)]">Copied!</span>}
+          {copyStatus === "failed" && <>Copy is unavailable. Select and copy {CONTACT_EMAIL}.</>}
+        </p>
+      )}
     </div>
   );
 }

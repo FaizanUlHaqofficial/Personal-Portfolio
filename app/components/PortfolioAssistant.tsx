@@ -20,9 +20,9 @@ function getReply(query: string): Omit<Message, "sender"> {
       link: { href: "#contact", label: "Go to Contact" },
     };
   }
-  if (/education|school|college|stud(?:y|ies|ied)|tech hub|databases?|202[0346]/i.test(query)) {
+  if (/education|school|college|university|degree|cyber\s*security|stud(?:y|ies|ied)|tech hub|databases?|202[0346]/i.test(query)) {
     return {
-      text: "Faizan attended Govt. City Muslim Higher Secondary School (2020–2022) and Govt. Municipal Graduate College Faisalabad (2022–2024). Since 2026, he’s been studying advanced web development at Tech Hub Institute, focusing on backend development and databases.",
+      text: "Faizan is pursuing a Bachelors in Cyber Security at the University of Agriculture. He attended Govt. City Muslim Higher Secondary School (2020–2022) and Govt. Municipal Graduate College Faisalabad (2022–2024). He also studies backend development and databases at Tech Hub Institute.",
       link: { href: "#education", label: "See education" },
     };
   }

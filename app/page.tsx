@@ -5,6 +5,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Download,
+  GraduationCap,
   Sun,
   Moon,
   Menu,
@@ -15,6 +16,7 @@ import { useEffect, useRef, useState } from "react";
 import ContactForm, { ContactLinks } from "./components/ContactForm";
 import { FadeIn, HeroTypewriter, MagneticButton, MagneticLink, PortfolioCursor, PortraitMotion } from "./components/PortfolioMotion";
 import PortfolioAssistant from "./components/PortfolioAssistant";
+import PortfolioFaq from "./components/PortfolioFaq";
 import ProjectGrid from "./components/ProjectGrid";
 
 const TECH_STACK = [
@@ -279,6 +281,9 @@ export default function Home() {
                     My journey started with self-learning and completing certifications (like Cisco), leading me to master the MERN stack. I focus on building tools that respect user privacy and deliver exceptional UX.
                   </p>
                   <p>
+                    I&apos;m currently pursuing a Bachelors in Cyber Security at the University of Agriculture, where I&apos;m learning to apply security principles to the MERN applications I build.
+                  </p>
+                  <p>
                     During my internship at Codev Software House, I built responsive interfaces and debugged client applications.
                   </p>
                 </div>
@@ -286,6 +291,16 @@ export default function Home() {
                 <div className="mt-8 border-t border-[var(--border-subtle)] pt-5">
                   <h3 id="education" className="editorial-label mb-3">Education</h3>
                   <ul className="education-list divide-y divide-[var(--border-subtle)] text-sm">
+                    <li>
+                      <div className="flex min-w-0 items-start gap-2.5">
+                        <GraduationCap aria-hidden="true" size={17} className="mt-0.5 shrink-0 text-[var(--accent-primary)]" />
+                        <div>
+                          <span className="block font-semibold">Bachelors in Cyber Security</span>
+                          <span className="block text-[var(--text-secondary)]">University of Agriculture</span>
+                        </div>
+                      </div>
+                      <span className="education-date">Present</span>
+                    </li>
                     <li>
                       <span>Govt. Municipal Graduate College Faisalabad</span>
                       <span className="education-date">2022–2024</span>
@@ -508,6 +523,8 @@ export default function Home() {
             <ContactForm />
           </FadeIn>
         </section>
+
+        <PortfolioFaq />
       </main>
 
       {/* FOOTER */}
